@@ -106,9 +106,13 @@ t.pages = {}
 
 --- Cover page.
 function t.pages.cover()
+	local logo_line = ""
+	if t.data.logo and t.data.logo ~= "" then
+		logo_line = [[\tplatelogoOrempty\\\vspace{0.5cm}]]
+	end
 	tex.sprint(table.concat({
 		[=[\thispagestyle{plain}\centering\fontfamily{cmss}\selectfont]=],
-		[=[\tplatelogoOrempty\\\vspace{0.5cm}]=],
+		logo_line,
 		[=[\large\tplateuniversity\\\tplatefaculty\\\tplateprogram\vfill]=],
 		[=[\LARGE\textbf{\tplatetitle}\vfill]=],
 		[=[\large\textbf{\tplateauthor}\vfill]=],

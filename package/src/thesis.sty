@@ -41,10 +41,11 @@
 
 \newcommand{\tplatelogoOrempty}{%
     \ifx\tplatelogo\@empty
+      \mbox{}%
     \else
     \IfFileExists{\tplatelogo}{%
         \includegraphics[width=0.25\textwidth]{\tplatelogo}%
-    }{}%
+    }{\mbox{}}%
     \fi
 }
 
