@@ -7,6 +7,11 @@ AcademicTemplates.thesis = {}
 local json = utilities.json
 local t = AcademicTemplates.thesis
 
+local abstracts = {
+	pt = "Palavras-chave: ",
+	en = "Keywords: ",
+}
+
 ---@private
 t.data = {}
 
@@ -158,7 +163,7 @@ function t.pages.abstract(lang, keywords, text)
 		[=[\newpage\thesisAbstractTitle{\tplateabstracttitle}]=],
 		[=[\begin{adjustwidth}{1cm}{1cm}\normalsize\singlespacing]=],
 		[=[\nid ]=] .. (text or [=[\lipsum[1]]=]),
-		[=[\par\vspace{0.5cm}\nid\textbf{]=] .. ((lang == "en") and "Keywords: " or "Palavras-chave: ") .. [=[}]=] .. (keywords or "Lorem"),
+		[=[\par\vspace{0.5cm}\nid\textbf{]=] .. (abstracts[lang] or abstracts.pt) .. [=[}]=] .. (keywords or "Lorem"),
 		[=[\end{adjustwidth}\oneHalfIndent\thesisJump]=],
 	}))
 end
@@ -196,11 +201,6 @@ end
 --- TeX entry point — reads committee JSON from token stream.
 function t.scanThesisSignatures()
 	t.pages.signatures(token.scan_string())
-end
-
---- TeX entry point — reads keywords and text from token stream.
-function t.scanThesisAbstract()
-	t.pages.abstract(token.scan_string(), token.scan_string())
 end
 
 --- TeX entry point — reads acknowledgment text from token stream.
