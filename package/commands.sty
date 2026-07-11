@@ -1,0 +1,46 @@
+% commands.sty — Shared LaTeX commands for academic templates.
+%
+% Usage:
+%   \usepackage{commands}
+%
+% Macros:
+%   \nid                    — \noindent shorthand
+%   \zeroIndent             — zero paragraph indent
+%   \oneHalfIndent          — 1.25cm paragraph indent (ABNT)
+%   \insertFigure{title}{width}{path}{label}{source}
+%                           — ABNT figure block (caption above, fonte below)
+%   \insertTable{title}{tabular-body}{label}{source}
+%                           — ABNT table block (caption above, fonte below)
+%
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{commands}[2024/07/08 v1.0 Shared LaTeX commands]
+
+\newcommand{\nid}{\noindent}
+\newcommand{\zeroIndent}{\setlength{\parindent}{0cm}}
+\newcommand{\oneHalfIndent}{\setlength{\parindent}{1.25cm}}
+
+\newcommand{\insertFigure}[5]{%
+    \vspace{0.5cm}%
+    \begin{figure}[H]%
+        \centering%
+        \caption{#1}%
+        \label{fig:#4}%
+        \includegraphics[width=#2\textwidth]{#3}%
+        \par\vspace{\belowcaptionskip}%
+        \footnotesize \fmt@fonte: #5\par%
+    \end{figure}%
+    \vspace{0.5cm}%
+}
+
+\newcommand{\insertTable}[4]{%
+    \vspace{0.5cm}%
+    \begin{table}[H]%
+        \centering%
+        \caption{#1}%
+        \label{tab:#3}%
+        #2%
+        \par\vspace{\belowcaptionskip}%
+        \footnotesize \fmt@fonte: #4\par%
+    \end{table}%
+    \vspace{0.5cm}%
+}

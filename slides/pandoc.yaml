@@ -1,0 +1,17 @@
+from: markdown
+to: beamer
+pdf-engine: lualatex
+output-file: slides.pdf
+resource-path:
+  - ${.}
+citeproc: true
+csl: abnt.csl
+variables:
+  theme: metropolis
+  themeoptions:
+    - background=dark
+  fontsize: 11pt
+
+include-in-header:
+  - ${.}/tex/packages.tex
+  - ${.}/tex/commands.tex

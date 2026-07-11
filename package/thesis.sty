@@ -1,0 +1,131 @@
+% thesis.sty — Thesis-specific commands for academic templates (LuaTeX).
+%
+% Usage:
+%   \usepackage[tcc|mestrado|doutorado]{thesis}
+%
+% Requires: luacode, LuaTeX
+%
+% Macros:
+%   \setthesis{key=value,...}      — parse metadata into Lua + set TeX macros
+%   \thesisSettings                — apply thesis page numbering/setup
+%   \abstractTitle{text}           — small-caps bold title for pre-textual pages
+%   \jumpTwoPages                  — two-page skip for front matter
+%   \epigrafe{quote}{author}       — epigraph page (NBR 14724)
+%   \dedicatoria{text}             — dedication page (NBR 14724)
+%   \sigla{ABNT}{Associacao ...}   — define abbreviation
+%   \printSiglas                   — print list of abbreviations (NBR 6034)
+%
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{thesis}[2024/07/08 v1.0 Thesis-specific commands]
+
+\usepackage{luacode}
+\usepackage{changepage}
+\usepackage{chngcntr}
+\usepackage{tocloft}
+
+% ---- load Lua modules ----
+\luadirect{require("AcademicTemplates.thesis")}
+
+% ---- degree options ----
+\newif\if@thesis@desc@set
+\@thesis@desc@setfalse
+\def\thesis@degreetype{}
+
+\DeclareOption{tcc}{%
+    \def\thesis@degreetype{tcc}%
+    \def\thesis@auto@desc{Trabalho de Conclusao de Curso (TCC) para obtencao do grau de Bacharel}%
+    \@thesis@desc@settrue
+}
+\DeclareOption{mestrado}{%
+    \def\thesis@degreetype{mestrado}%
+    \def\thesis@auto@desc{Dissertacao apresentada como requisito parcial para obtencao do grau de Mestre}%
+    \@thesis@desc@settrue
+}
+\DeclareOption{doutorado}{%
+    \def\thesis@degreetype{doutorado}%
+    \def\thesis@auto@desc{Tese apresentada como requisito parcial para obtencao do grau de Doutor}%
+    \@thesis@desc@settrue
+}
+\ProcessOptions\relax
+
+% ---- table of contents dots ----
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
+
+% ---- pre-textual helpers ----
+\newcommand{\abstractTitle}[1]{%
+    \thispagestyle{plain}%
+    \centering%
+    {\termes\scshape\bfseries #1}%
+    \vspace{0.5cm}%
+}
+
+\newcommand{\jumpTwoPages}{%
+    \newpage%
+    \thispagestyle{plain}%
+    \NoHyper\phantom{blabla}\endNoHyper%
+    \newpage%
+}
+
+\newcommand{\thesisSettings}{%
+    \counterwithin{figure}{section}%
+    \counterwithin{table}{section}%
+    \pagestyle{fancy}%
+    \setlength\headheight{15pt}%
+    \fancyhead[L]{}%
+    \fancyhead[R]{}%
+    \pagenumbering{gobble}%
+}
+
+% ---- metadata: Lua-backed \setthesis ----
+\newcommand{\setthesis}[1]{%
+    \luadirect{AcademicTemplates.thesis.set_thesis("\luaescapestring{\unexpanded{#1}}")}%
+    \if@thesis@desc@set
+        \luadirect{AcademicTemplates.thesis.set_degree("\luaescapestring{\thesis@degreetype}")}%
+    \fi
+    \ifx\tplatetitle\@empty
+        \PackageWarning{thesis}{Missing required key: title}%
+    \fi
+    \ifx\tplateauthor\@empty
+        \PackageWarning{thesis}{Missing required key: author}%
+    \fi
+}
+
+% ---- logo fallback ----
+\newcommand{\tplatelogoOrempty}{%
+    \ifx\tplatelogo\@empty
+    \else
+        \IfFileExists{\tplatelogo}{%
+            \includegraphics[width=0.25\textwidth]{\tplatelogo}%
+        }{}%
+    \fi
+}
+
+% ---- epigraph and dedication ----
+\newcommand{\epigrafe}[2]{%
+    \thispagestyle{plain}%
+    \vspace*{\fill}%
+    \begin{flushright}%
+        \textit{#1}%
+        \par\vspace{0.5cm}%
+        #2%
+    \end{flushright}%
+    \newpage%
+}
+
+\newcommand{\dedicatoria}[1]{%
+    \thispagestyle{plain}%
+    \vspace*{\fill}%
+    \begin{flushright}%
+        #1%
+    \end{flushright}%
+    \newpage%
+}
+
+% ---- siglas (Lua-backed) ----
+\newcommand{\sigla}[2]{%
+    \luadirect{AcademicTemplates.thesis.add_sigla("\luaescapestring{\unexpanded{#1}}","\luaescapestring{\unexpanded{#2}}")}%
+}
+
+\newcommand{\printSiglas}{%
+    \luadirect{AcademicTemplates.thesis.print_siglas()}%
+}

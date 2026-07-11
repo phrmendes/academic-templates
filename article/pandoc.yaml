@@ -1,0 +1,21 @@
+from: markdown
+to: pdf
+pdf-engine: lualatex
+output-file: article.pdf
+resource-path:
+  - ${.}
+citeproc: true
+csl: abnt.csl
+figure-caption-position: above
+variables:
+  documentclass: scrartcl
+  fontsize: 12pt
+  geometry:
+    - top=25mm
+    - bottom=25mm
+    - left=25mm
+    - right=25mm
+
+include-in-header:
+  - ${.}/tex/packages.tex
+  - ${.}/tex/settings.tex

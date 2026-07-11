@@ -1,0 +1,31 @@
+from: markdown
+to: pdf
+pdf-engine: lualatex
+output-file: thesis.pdf
+resource-path:
+  - ${.}
+citeproc: true
+csl: abnt.csl
+number-sections: true
+
+variables:
+  documentclass: scrartcl
+  fontsize: 12pt
+  geometry:
+    - top=30mm
+    - bottom=20mm
+    - left=30mm
+    - right=20mm
+
+include-in-header:
+  - ${.}/tex/packages.tex
+  - ${.}/tex/settings.tex
+
+include-before-body:
+  - ${.}/tex/pages/cover.tex
+  - ${.}/tex/pages/catalographic_index.tex
+  - ${.}/tex/pages/signatures.tex
+  - ${.}/tex/pages/thanks.tex
+  - ${.}/tex/pages/abstract_pt.tex
+  - ${.}/tex/pages/abstract_en.tex
+  - ${.}/tex/pages/lists.tex

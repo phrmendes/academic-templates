@@ -1,0 +1,59 @@
+% fmt.sty — ABNT formatting for academic templates.
+%
+% Usage:
+%   \usepackage[portuguese]{fmt}   % Figuras/Fonte (default)
+%   \usepackage[english]{fmt}      % Figures/Source
+%
+% Macros:
+%   \abntMargins{article|thesis}   — set ABNT page margins
+%                                    (3cm top/left, 2cm bottom/right)
+%                                    Requires \usepackage{geometry}.
+%
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{fmt}[2024/07/08 v1.0 ABNT formatting]
+
+\newif\if@fmt@english
+\DeclareOption{english}{\@fmt@englishtrue}
+\DeclareOption{portuguese}{\@fmt@englishfalse}
+\ExecuteOptions{portuguese}
+\ProcessOptions\relax
+
+\IfFontExistsTF{Liberation Serif}{%
+    \setmainfont{Liberation Serif}%
+}{%
+    \setmainfont{lmroman}%
+}
+
+\IfFontExistsTF{TeX Gyre Termes}{%
+    \newfontfamily\termes{TeX Gyre Termes}%
+}{%
+    \let\termes\rmfamily
+}
+
+\setkomafont{disposition}{\termes\scshape\bfseries}
+
+\onehalfspacing
+\frenchspacing
+\justifying
+\setlength{\parskip}{0pt}
+\hbadness=10000
+
+\if@fmt@english
+\renewcommand{\figurename}{Figure}
+\def\fmt@fonte{Source}
+\else
+\renewcommand{\figurename}{Figura}
+\def\fmt@fonte{Fonte}
+\fi
+
+\renewcommand{\figureformat}{\figurename~\thefigure\ --}
+\renewcommand{\captionformat}{\ }
+\setcapindent{0pt}
+\addtokomafont{caption}{\small}
+
+\BeforeBeginEnvironment{quote}{\vspace{0.6cm}}
+\AfterEndEnvironment{quote}{\vspace{0.6cm}}
+
+\newcommand{\abntMargins}[1]{%
+    \geometry{top=30mm,bottom=20mm,left=30mm,right=20mm}%
+}

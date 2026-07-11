@@ -1,2 +1,7 @@
 *.auctex-auto/
 quarto/slides/slides_files/libs
+/.devenv
+
+/.quarto/
+**/*.quarto_ipynb
+todo.txt
