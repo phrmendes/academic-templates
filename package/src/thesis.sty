@@ -1,0 +1,81 @@
+% thesis.sty — Thesis-specific commands for academic templates (LuaTeX).
+%
+% Usage:
+%   \usepackage{src/thesis}
+%
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{thesis}[2024/07/08 v1.0 Thesis-specific commands]
+
+\usepackage{luacode}
+\usepackage{changepage}
+\usepackage{chngcntr}
+\usepackage{tocloft}
+
+\luadirect{require("src.thesis")}
+
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
+
+\newcommand{\thesisAbstractTitle}[1]{%
+    \thispagestyle{plain}%
+    \centering%
+    {\termes\scshape\bfseries #1}%
+    \vspace{0.5cm}%
+}
+
+\newcommand{\thesisJump}{%
+    \newpage%
+    \thispagestyle{plain}%
+    \NoHyper\phantom{blabla}\endNoHyper%
+    \newpage%
+}
+
+\newcommand{\thesisSettings}{%
+    \counterwithin{figure}{section}%
+    \counterwithin{table}{section}%
+    \pagestyle{fancy}%
+    \setlength\headheight{15pt}%
+    \fancyhead[L]{}%
+    \fancyhead[R]{}%
+    \pagenumbering{gobble}%
+}
+
+\newcommand{\tplatelogoOrempty}{%
+    \ifx\tplatelogo\@empty
+    \else
+    \IfFileExists{\tplatelogo}{%
+        \includegraphics[width=0.25\textwidth]{\tplatelogo}%
+    }{}%
+    \fi
+}
+
+\newcommand{\thesisEpigraph}[2]{%
+    \thispagestyle{plain}%
+    \vspace*{\fill}%
+    \begin{flushright}%
+        \textit{#1}%
+        \par\vspace{0.5cm}%
+        #2%
+    \end{flushright}%
+    \newpage%
+}
+
+\newcommand{\thesisDedication}[1]{%
+    \thispagestyle{plain}%
+    \vspace*{\fill}%
+    \begin{flushright}%
+        #1%
+    \end{flushright}%
+    \newpage%
+}
+
+\newcommand{\setthesis}{\luadirect{AcademicTemplates.thesis.scan_set_thesis()}}
+\newcommand{\thesisAcronym}{\luadirect{AcademicTemplates.thesis.scanThesisAcronym()}}
+\newcommand{\thesisPrintAcronyms}{\luadirect{AcademicTemplates.thesis.print_acronyms()}}
+\newcommand{\thesisCover}{\luadirect{AcademicTemplates.thesis.pages.cover()}}
+\newcommand{\thesisCatalog}{\luadirect{AcademicTemplates.thesis.pages.catalog()}}
+\newcommand{\thesisSignatures}{\luadirect{AcademicTemplates.thesis.scanThesisSignatures()}}
+\newcommand{\thesisAbstract}[3][pt]{%
+  \luadirect{AcademicTemplates.thesis.pages.abstract("#1", "\luaescapestring{\unexpanded{#2}}", "\luaescapestring{\unexpanded{#3}}")}%
+}
+\newcommand{\thesisThanks}{\luadirect{AcademicTemplates.thesis.scanThesisThanks()}}
+\newcommand{\thesisLists}{\luadirect{AcademicTemplates.thesis.pages.lists()}}

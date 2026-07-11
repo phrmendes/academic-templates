@@ -30,7 +30,9 @@
     \let\termes\rmfamily
 }
 
-\setkomafont{disposition}{\termes\scshape\bfseries}
+\ifdefined\setkomafont
+  \setkomafont{disposition}{\termes\scshape\bfseries}
+\fi
 
 \onehalfspacing
 \frenchspacing
@@ -46,10 +48,12 @@
 \def\fmt@fonte{Fonte}
 \fi
 
-\renewcommand{\figureformat}{\figurename~\thefigure\ --}
-\renewcommand{\captionformat}{\ }
-\setcapindent{0pt}
-\addtokomafont{caption}{\small}
+\ifdefined\figureformat
+  \renewcommand{\figureformat}{\figurename~\thefigure\ --}
+  \renewcommand{\captionformat}{\ }
+  \setcapindent{0pt}
+  \addtokomafont{caption}{\small}
+\fi
 
 \BeforeBeginEnvironment{quote}{\vspace{0.6cm}}
 \AfterEndEnvironment{quote}{\vspace{0.6cm}}

@@ -15,7 +15,6 @@ variables:
     - bottom=25mm
     - left=25mm
     - right=25mm
-
 include-in-header:
   - ${.}/tex/packages.tex
   - ${.}/tex/settings.tex

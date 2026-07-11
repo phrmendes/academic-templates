@@ -1,0 +1,19 @@
+% academic-templates.sty — entry point for the academic-templates package suite.
+%
+% Usage:
+%   \usepackage{academic-templates}
+%
+% Loads all sub-packages: packages, commands, fmt, thesis.
+%
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{academic-templates}[2024/07/08 v1.0 Academic templates suite]
+
+\DeclareOption{thesis}{\def\@thesis@enabled{1}}
+\ProcessOptions\relax
+
+\RequirePackage{src/packages}
+\RequirePackage{src/commands}
+\RequirePackage{src/fmt}
+\ifdefined\@thesis@enabled
+  \RequirePackage{src/thesis}
+\fi

@@ -20,9 +20,9 @@ stdenvNoCC.mkDerivation {
 
   installPhase = ''
     runHook preInstall
-    mkdir -p "$tex/tex/lualatex/AcademicTemplates"
-    cp *.sty "$tex/tex/lualatex/AcademicTemplates/"
-    cp *.lua "$tex/tex/lualatex/AcademicTemplates/"
+    mkdir -p "$tex/tex/lualatex"
+    cp -r src "$tex/tex/lualatex/src"
+    cp main.sty "$tex/tex/lualatex/academic-templates.sty"
     runHook postInstall
   '';
 

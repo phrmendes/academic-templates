@@ -11,7 +11,5 @@ variables:
   themeoptions:
     - background=dark
   fontsize: 11pt
-
 include-in-header:
   - ${.}/tex/packages.tex
-  - ${.}/tex/commands.tex
