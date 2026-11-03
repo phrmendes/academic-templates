@@ -8,7 +8,7 @@
 %   \zeroIndent             — zero paragraph indent
 %   \oneHalfIndent          — 1.25cm paragraph indent (ABNT)
 %   \insertFigure{title}{width}{path}{label}{source}
-%                           — ABNT figure block (caption above, fonte below)
+%                           — ABNT figure block (figure, caption, fonte below)
 %   \insertTable{title}{tabular-body}{label}{source}
 %                           — ABNT table block (caption above, fonte below)
 %
@@ -23,9 +23,9 @@
     \vspace{0.5cm}%
     \begin{figure}[H]%
         \centering%
+        \includegraphics[width=#2\textwidth]{#3}%
         \caption{#1}%
         \label{fig:#4}%
-        \includegraphics[width=#2\textwidth]{#3}%
         \par\vspace{\belowcaptionskip}%
         \footnotesize \fmt@fonte: #5\par%
     \end{figure}%
