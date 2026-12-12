@@ -41,6 +41,7 @@ stdenvNoCC.mkDerivation {
       luacode
       lualatex-math
       microtype
+      newunicodechar
       pgf
       pgfopts
       ragged2e

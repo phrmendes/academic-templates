@@ -1,8 +1,8 @@
 % fmt.sty — ABNT formatting for academic templates.
 %
 % Usage:
-%   \usepackage[portuguese]{fmt}   % Figuras/Fonte (default)
-%   \usepackage[english]{fmt}      % Figures/Source
+%   \usepackage[portuguese]{src/fmt}   % Figuras/Fonte (default)
+%   \usepackage[english]{src/fmt}      % Figures/Source
 %
 % Macros:
 %   \abntMargins{article|thesis}   — set ABNT page margins
@@ -10,7 +10,7 @@
 %                                    Requires \usepackage{geometry}.
 %
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{fmt}[2024/07/08 v1.0 ABNT formatting]
+\ProvidesPackage{src/fmt}[2024/07/08 v1.0 ABNT formatting]
 
 \newif\if@fmt@english
 \DeclareOption{english}{\@fmt@englishtrue}

@@ -48,7 +48,7 @@ texliveSmall.withPackages (ps: [ academic-templates ]);
 ## Tests
 
 ```bash
-devenv tasks run tmpl:test   # 11 busted tests
+devenv tasks run tmpl:test   # run the Lua and LaTeX tests
 ```
 
 ## License
