@@ -29,10 +29,19 @@
     \newpage%
 }
 
+\fancypagestyle{thesischapter}{%
+    \renewcommand{\headrulewidth}{0.4pt}%
+}
+
+\newcommand{\thesisChapterRules}{%
+    \AddtoDoHook{heading/preinit/section}{\clearpage\thispagestyle{thesischapter}}%
+}
+
 \newcommand{\thesisSettings}{%
     \counterwithin{figure}{section}%
     \counterwithin{table}{section}%
     \pagestyle{fancy}%
+    \renewcommand{\headrulewidth}{0pt}%
     \setlength\headheight{15pt}%
     \fancyhead[L]{}%
     \fancyhead[R]{}%
@@ -79,4 +88,4 @@
   \luadirect{AcademicTemplates.thesis.pages.abstract("#1", "\luaescapestring{\unexpanded{#2}}", "\luaescapestring{\unexpanded{#3}}")}%
 }
 \newcommand{\thesisThanks}{\luadirect{AcademicTemplates.thesis.scanThesisThanks()}}
-\newcommand{\thesisLists}{\luadirect{AcademicTemplates.thesis.pages.lists()}}
+\newcommand{\thesisLists}{\luadirect{AcademicTemplates.thesis.pages.lists()}\thesisChapterRules}
