@@ -15,7 +15,7 @@ in
     [
       pandoc
       tex
-      liberation_ttf
+      lmodern
     ]
     ++ (with pkgs.luaPackages; [
       busted

@@ -38,6 +38,7 @@ stdenvNoCC.mkDerivation {
       geometry
       hyperref
       lipsum
+      lm
       luacode
       lualatex-math
       microtype

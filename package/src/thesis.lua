@@ -111,7 +111,7 @@ function t.pages.cover()
 		logo_line = [[\tplatelogoOrempty\\\vspace{0.5cm}]]
 	end
 	tex.sprint(table.concat({
-		[=[\thispagestyle{plain}\centering\fontfamily{cmss}\selectfont]=],
+		[=[\thispagestyle{plain}\centering\rmfamily]=],
 		logo_line,
 		[=[\large\tplateuniversity\\\tplatefaculty\\\tplateprogram\vfill]=],
 		[=[\LARGE\textbf{\tplatetitle}\vfill]=],
@@ -125,8 +125,8 @@ end
 function t.pages.catalog()
 	tex.sprint(table.concat({
 		[=[\thispagestyle{plain}\centering\tplateauthor\vfill]=],
-		[=[\fontfamily{cmss}\selectfont\large\textbf{\tplatetitle}\vfill]=],
-		[=[\fontfamily{lmr}\selectfont\begin{adjustwidth}{10cm}{0cm}\tplatedescription\end{adjustwidth}\vfill]=],
+		[=[\rmfamily\large\textbf{\tplatetitle}\vfill]=],
+		[=[\rmfamily\begin{adjustwidth}{10cm}{0cm}\tplatedescription\end{adjustwidth}\vfill]=],
 		[=[\begin{center}\tplateuniversity\\\tplatefaculty\\\tplateprogram\\\vspace{0.5cm}]=],
 		[=[Orientador: \tplateadvisorprefix{} \tplateadvisor\\\vspace{0.5cm}]=],
 		[=[\tplatecity, \tplatedate\end{center}\thesisJump]=],
@@ -139,8 +139,8 @@ function t.pages.signatures(committee_json)
 	local committee = utilities.json.tolua(committee_json)
 	local parts = {
 		[=[\thispagestyle{plain}\centering\tplateauthor\vfill]=],
-		[=[\fontfamily{cmss}\selectfont\large\textbf{\tplatetitle}\vfill]=],
-		[=[\fontfamily{lmr}\selectfont\begin{adjustwidth}{10cm}{0cm}\tplatedescription\end{adjustwidth}\vfill]=],
+		[=[\rmfamily\large\textbf{\tplatetitle}\vfill]=],
+		[=[\rmfamily\begin{adjustwidth}{10cm}{0cm}\tplatedescription\end{adjustwidth}\vfill]=],
 		[=[{\justifying\tplateapprovaltext. \tplatecity, \tplatedate:}\vfill\begin{center}]=],
 	}
 
